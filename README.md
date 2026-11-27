@@ -95,14 +95,14 @@ fmt.Println(bytes.Equal(inboundSecret, outbound.SharedSecret)) // true
 ## Data and failures
 
 Keys, signatures, ciphertexts, messages, contexts, and shared secrets use
-`[]byte`. Every operation that can fail returns an error. Wrong-sized inputs
-wrap `ErrInvalidSize`, contexts over 255 bytes wrap `ErrContextTooLong`, and
-algorithm implementation failures return `*NativeError`. The type name is
-retained for API compatibility.
+`[]byte`. Incorrect key or ciphertext lengths return an error wrapping
+`ErrInvalidSize`. Contexts longer than 255 bytes return an error wrapping
+`ErrContextTooLong`. Algorithm implementation failures return `*NativeError`.
+The type name is retained for API compatibility.
 
-Signature verification returns `false, nil` for an invalid signature. NTRU+
-returns an implementation error for a non-canonical public key or invalid
-ciphertext.
+Signature verification returns `false, nil` for invalid signatures, including
+signatures of the wrong length. NTRU+ returns an implementation error for a
+non-canonical public key or invalid ciphertext.
 SMAUG-T performs implicit rejection and returns a replacement secret for an
 invalid ciphertext; that value does not equal the sender's shared secret.
 
